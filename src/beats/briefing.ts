@@ -78,10 +78,13 @@ export async function briefing(round: Round, environment = process.env): Promise
 
   /** A check that cannot run says so; it never counts as all clear. */
   const attempt = async (label: string, run: () => Promise<string[]>) => {
+    process.stdout.write(`checking ${label}\n`);
     try {
       problems.push(...(await run()));
+      process.stdout.write(`checked ${label}\n`);
     } catch (error) {
       skipped.push(`${label}: ${String(error)}`);
+      process.stdout.write(`skipped ${label}: ${String(error)}\n`);
     }
   };
 
